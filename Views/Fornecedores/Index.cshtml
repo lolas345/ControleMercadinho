@@ -1,0 +1,31 @@
+﻿@model IEnumerable<ControleMercadinho.Models.Fornecedor>;
+
+<h2>Fornecedores</h2>
+<a asp-action="Create" class="btn btn-outline-primary">Novo Fornecedor</a>
+
+<br />
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>@Html.DisplayNameFor(Model => Model.Id)</th>
+			<th>@Html.DisplayNameFor(Model => Model.Nome)</th>
+			<th>@Html.DisplayNameFor(Model => Model.Telefone)</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Id</td>
+				<td>@item.Nome</td>
+				<td>@item.Telefone</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-success">Editar</a>
+					<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
